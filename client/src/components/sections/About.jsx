@@ -1,4 +1,5 @@
 import SectionHeading from '../common/SectionHeading';
+import aboutOfficeImg from '../../assets/images/about-office.jpg';
 
 export default function AboutUs() {
     return (
@@ -33,7 +34,7 @@ export default function AboutUs() {
 
                 <div className="relative">
                     <img
-                        src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80"
+                        src={aboutOfficeImg}
                         alt="Kiteworx interior workspace"
                         className="rounded-2xl shadow-xl object-cover w-full h-[420px]"
                     />

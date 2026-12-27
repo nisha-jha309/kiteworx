@@ -15,7 +15,9 @@ export default function Footer() {
         <footer className="bg-navy-dark text-slate-300 pt-16 pb-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
                 <div>
-                    <BrandLogo dark className="h-11 mb-4" />
+                    <div className="mb-4">
+                        <BrandLogo dark className="h-11" />
+                    </div>
                     <p className="text-orange font-semibold text-sm mb-2">Give Your Business Room to Fly.</p>
                     <p className="text-sm text-slate-400 leading-relaxed">
                         Flexible, fully furnished and professionally designed workspaces for ambitious businesses.

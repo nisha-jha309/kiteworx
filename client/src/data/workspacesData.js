@@ -1,37 +1,43 @@
+import heroWorkspaceImg from '../assets/images/hero-workspace.jpg';
+import aboutOfficeImg from '../assets/images/about-office.jpg';
+import executiveCabinImg from '../assets/images/executive-cabin.jpg';
+import boardroomImg from '../assets/images/boardroom.jpg';
+import cafeteriaLoungeImg from '../assets/images/cafeteria-lounge.jpg';
+
 export const workspacesData = [
     {
         id: 'open',
         title: 'Open Workspaces',
         description: 'Contemporary workstations designed to encourage productivity, collaboration and seamless teamwork.',
-        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+        image: heroWorkspaceImg,
         span: 'lg:col-span-2',
     },
     {
         id: 'private',
         title: 'Private Team Offices',
         description: 'Dedicated office spaces for businesses seeking privacy, focus and flexibility.',
-        image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80',
+        image: aboutOfficeImg,
         span: '',
     },
     {
         id: 'executive',
         title: 'Executive Cabins',
         description: 'Spacious, professionally designed cabins for business leaders, senior management and focused discussions.',
-        image: 'https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=800&q=80',
+        image: executiveCabinImg,
         span: '',
     },
     {
         id: 'boardroom',
         title: 'Meeting & Boardrooms',
         description: 'Professional spaces for presentations, client meetings, brainstorming sessions and important business conversations.',
-        image: 'https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&q=80',
+        image: boardroomImg,
         span: '',
     },
     {
         id: 'cafeteria',
         title: 'Cafeteria & Breakout Spaces',
         description: 'Relax, recharge and connect with colleagues in a welcoming shared environment.',
-        image: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80',
+        image: cafeteriaLoungeImg,
         span: '',
     },
 ];
