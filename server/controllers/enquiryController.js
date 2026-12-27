@@ -4,8 +4,11 @@ import { sendEnquiryAlert } from '../utils/sendEmail.js';
 export const createEnquiry = async (req, res, next) => {
     try {
         const enquiry = await Enquiry.create(req.body);
-        // Non-blocking email alert
-        sendEnquiryAlert(enquiry).catch((err) => console.error('Email alert failed:', err.message));
+        try {
+            await sendEnquiryAlert(enquiry);
+        } catch (err) {
+            console.error('Email alert failed:', err.message);
+        }
         res.status(201).json({ success: true, data: enquiry, message: 'Tour request scheduled successfully.' });
     } catch (error) {
         res.status(400);

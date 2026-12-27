@@ -1,21 +1,30 @@
 import nodemailer from 'nodemailer';
 
 export const sendEnquiryAlert = async (enquiry) => {
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) return;
+    const smtpUser = process.env.SMTP_USER?.trim();
+    const smtpPass = process.env.SMTP_PASS?.replace(/\s+/g, '');
+    const salesEmail = process.env.SALES_EMAIL?.trim() || smtpUser;
 
+    if (!smtpUser || !smtpPass) {
+        console.warn('Email alert skipped: SMTP_USER or SMTP_PASS is missing.');
+        return;
+    }
+
+    const port = Number(process.env.SMTP_PORT) || 587;
     const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: Number(process.env.SMTP_PORT) || 587,
-        secure: false,
+        host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com',
+        port,
+        secure: port === 465,
         auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS,
+            user: smtpUser,
+            pass: smtpPass,
         },
     });
 
     await transporter.sendMail({
-        from: `"Kiteworx Website" <${process.env.SMTP_USER}>`,
-        to: process.env.SALES_EMAIL,
+        from: `"Kiteworx Website" <${smtpUser}>`,
+        to: salesEmail,
+        replyTo: enquiry.email,
         subject: `New Workspace Tour Request — ${enquiry.fullName} (${enquiry.workstationsRequired} Seats)`,
         html: `
       <h2>New Kiteworx Tour Enquiry</h2>
