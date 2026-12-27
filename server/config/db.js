@@ -1,13 +1,30 @@
 import mongoose from 'mongoose';
 
+let cachedConnection = null;
+
 const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`MongoDB Error: ${error.message}`);
-    process.exit(1);
-  }
+    if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
+    }
+
+    if (!cachedConnection) {
+        cachedConnection = mongoose
+            .connect(process.env.MONGO_URI)
+            .then((conn) => {
+                console.log(`MongoDB Connected: ${conn.connection.host}`);
+                return conn;
+            })
+            .catch((error) => {
+                cachedConnection = null;
+                console.error(`MongoDB Error: ${error.message}`);
+                if (!process.env.VERCEL) {
+                    process.exit(1);
+                }
+                throw error;
+            });
+    }
+
+    return cachedConnection;
 };
 
 export default connectDB;

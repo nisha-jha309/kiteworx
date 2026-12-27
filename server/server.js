@@ -12,7 +12,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.join(__dirname, '../.env') });
-connectDB();
 
 const app = express();
 
@@ -25,11 +24,21 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'ok' });
 });
 
+// Ensure MongoDB connection before handling API routes (serverless-safe)
+app.use('/api', async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
+
 // API Routes
 app.use('/api/enquiries', enquiryRoutes);
 
-// Serve built React frontend in production
-if (process.env.NODE_ENV === 'production') {
+// Serve built React frontend in non-Vercel production (e.g. Render/Railway/VPS)
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
     const clientDistPath = path.resolve(__dirname, '../client/dist');
     app.use(express.static(clientDistPath));
     app.get('/{*splat}', (req, res) => {
@@ -39,5 +48,11 @@ if (process.env.NODE_ENV === 'production') {
 
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Kiteworx API running on port ${PORT}`));
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 5000;
+    connectDB().then(() => {
+        app.listen(PORT, () => console.log(`Kiteworx API running on port ${PORT}`));
+    });
+}
+
+export default app;
