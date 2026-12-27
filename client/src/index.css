@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #162B54;
+  --color-navy-dark: #0F1E3C;
+  --color-orange: #EB6523;
+  --color-orange-hover: #D45517;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}

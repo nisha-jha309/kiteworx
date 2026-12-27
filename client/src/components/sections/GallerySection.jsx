@@ -1,0 +1,80 @@
+import { useState } from 'react';
+import { X } from 'lucide-react';
+import SectionHeading from '../common/SectionHeading';
+import { galleryCategories, galleryData } from '../../data/galleryData';
+
+export default function GallerySection() {
+    const [activeCategory, setActiveCategory] = useState('All');
+    const [lightboxImg, setLightboxImg] = useState(null);
+
+    const filtered =
+        activeCategory === 'All'
+            ? galleryData
+            : galleryData.filter((img) => img.category === activeCategory);
+
+    return (
+        <section id="gallery" className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <SectionHeading
+                    center
+                    eyebrow="Gallery"
+                    title="Experience the Space Before You Move In."
+                />
+
+                <div className="mt-8 flex flex-wrap justify-center gap-2">
+                    {galleryCategories.map((cat) => (
+                        <button
+                            key={cat}
+                            onClick={() => setActiveCategory(cat)}
+                            className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition ${activeCategory === cat
+                                    ? 'bg-navy text-white'
+                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                }`}
+                        >
+                            {cat}
+                        </button>
+                    ))}
+                </div>
+
+                <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {filtered.map((item) => (
+                        <div
+                            key={item.id}
+                            onClick={() => setLightboxImg(item)}
+                            className="group cursor-pointer overflow-hidden rounded-2xl relative h-64 bg-slate-100"
+                        >
+                            <img
+                                src={item.image}
+                                alt={item.title}
+                                className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 to-transparent p-4 text-white">
+                                <p className="text-xs text-orange font-semibold">{item.category}</p>
+                                <p className="text-sm font-bold">{item.title}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {lightboxImg && (
+                <div
+                    onClick={() => setLightboxImg(null)}
+                    className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+                >
+                    <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+                        <button
+                            onClick={() => setLightboxImg(null)}
+                            className="absolute -top-10 right-0 text-white hover:text-orange"
+                            aria-label="Close lightbox"
+                        >
+                            <X size={28} />
+                        </button>
+                        <img src={lightboxImg.image} alt={lightboxImg.title} className="w-full max-h-[80vh] object-contain rounded-xl" />
+                        <p className="mt-3 text-center text-white font-semibold">{lightboxImg.title}</p>
+                    </div>
+                </div>
+            )}
+        </section>
+    );
+}
