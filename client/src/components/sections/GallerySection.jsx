@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import SectionHeading from '../common/SectionHeading';
+import ResponsiveImage from '../common/ResponsiveImage';
 import { useSiteContent } from '../../context/SiteContentContext';
-import { getResponsiveImageProps } from '../../utils/mediaUrl';
-import { resolveMediaUrl } from '../../services/api';
+import { galleryData } from '../../data/galleryData';
+
+const FALLBACK_BY_CATEGORY = Object.fromEntries(galleryData.map((g) => [g.category.toLowerCase(), g.image]));
 
 export default function GallerySection() {
     const { content, getSection } = useSiteContent();
@@ -55,21 +57,23 @@ export default function GallerySection() {
 
                 <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filtered.map((item) => {
-                        const imgProps = getResponsiveImageProps(item.imageMedia, item.fallbackImage, {
-                            sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
-                            alt: item.imageAlt || item.title,
-                            eager: false,
-                        });
-                        const hasImage = Boolean(imgProps.src);
+                        const fallbackSrc =
+                            item.fallbackImage ||
+                            FALLBACK_BY_CATEGORY[(item.categoryName || '').toLowerCase()] ||
+                            '';
+                        const hasImage = Boolean(item.imageMedia?.url || fallbackSrc);
                         return (
                             <div
                                 key={item.id}
-                                onClick={() => hasImage && setLightboxImg(item)}
+                                onClick={() => hasImage && setLightboxImg({ ...item, fallbackSrc })}
                                 className="group cursor-pointer overflow-hidden rounded-2xl relative h-64 bg-slate-200"
                             >
                                 {hasImage && (
-                                    <img
-                                        {...imgProps}
+                                    <ResponsiveImage
+                                        media={item.imageMedia}
+                                        fallbackSrc={fallbackSrc}
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        alt={item.imageAlt || item.title}
                                         className="h-full w-full object-cover group-hover:scale-105 transition duration-500"
                                     />
                                 )}
@@ -96,9 +100,12 @@ export default function GallerySection() {
                         >
                             <X size={28} />
                         </button>
-                        <img
-                            src={lightboxImg.imageMedia?.url ? resolveMediaUrl(lightboxImg.imageMedia.url) : lightboxImg.fallbackImage}
+                        <ResponsiveImage
+                            media={lightboxImg.imageMedia}
+                            fallbackSrc={lightboxImg.fallbackSrc}
+                            sizes="(max-width: 1024px) 95vw, 896px"
                             alt={lightboxImg.imageAlt || lightboxImg.title}
+                            eager
                             className="w-full max-h-[80vh] object-contain rounded-xl"
                         />
                         <p className="mt-3 text-center text-white font-semibold">{lightboxImg.title}</p>

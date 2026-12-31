@@ -1,17 +1,11 @@
 import SectionHeading from '../common/SectionHeading';
 import { useSiteContent } from '../../context/SiteContentContext';
-import { getResponsiveImageProps } from '../../utils/mediaUrl';
+import ResponsiveImage from '../common/ResponsiveImage';
 import { FALLBACK_MEDIA } from '../../data/defaultSiteContent';
 
 export default function AboutUs() {
     const { getSection } = useSiteContent();
     const about = getSection('about');
-
-    const imgProps = getResponsiveImageProps(about.imageMedia, FALLBACK_MEDIA.about, {
-        sizes: '(max-width: 1024px) 100vw, 50vw',
-        alt: about.imageAlt || 'Kiteworx interior workspace',
-        eager: false,
-    });
 
     return (
         <section id="about" className="py-20 bg-white">
@@ -31,8 +25,11 @@ export default function AboutUs() {
                 </div>
 
                 <div className="relative">
-                    <img
-                        {...imgProps}
+                    <ResponsiveImage
+                        media={about.imageMedia}
+                        fallbackSrc={FALLBACK_MEDIA.about}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        alt={about.imageAlt || 'Kiteworx interior workspace'}
                         className="rounded-2xl shadow-xl object-cover w-full h-[420px]"
                     />
                     {(about.badgeTitle || about.badgeSubtitle) && (

@@ -103,12 +103,12 @@ const run = async () => {
 
     // 1. Seed existing site images into persistent UPLOAD_ROOT
     const logoMedia = await ensureSeededMedia('public/kiteworx.png', 'branding', 'KiteWorx Flexible Business Center');
-    const heroMedia = await ensureSeededMedia('src/assets/images/hero-workspace.jpg', 'hero', 'Kiteworx modern furnished coworking office space');
+    const heroMedia = await ensureSeededMedia('src/assets/images/hero-workspace.webp', 'hero', 'Kiteworx modern furnished coworking office space');
     const aboutMedia = await ensureSeededMedia('src/assets/images/about-office.jpg', 'about', 'Kiteworx interior workspace');
-    const executiveMedia = await ensureSeededMedia('src/assets/images/executive-cabin.jpg', 'workspaces', 'Executive cabin at Kiteworx');
+    const executiveMedia = await ensureSeededMedia('src/assets/images/executive-cabin.webp', 'workspaces', 'Executive cabin at Kiteworx');
     const boardroomMedia = await ensureSeededMedia('src/assets/images/boardroom.webp', 'workspaces', 'Corporate boardroom at Kiteworx');
     const cafeteriaMedia = await ensureSeededMedia('src/assets/images/cafeteria-lounge.webp', 'workspaces', 'Cafeteria and breakout lounge at Kiteworx');
-    const receptionMedia = await ensureSeededMedia('src/assets/images/reception-lobby.jpg', 'gallery', 'Grand reception lobby');
+    const receptionMedia = await ensureSeededMedia('src/assets/images/reception-lobby.webp', 'gallery', 'Grand reception lobby');
     const exteriorMedia = await ensureSeededMedia('src/assets/images/corporate-exterior.jpg', 'gallery', 'FBD One Corporate Park exterior');
 
     // 2. Site Settings (idempotent — does not overwrite admin edits if already exists)

@@ -8,6 +8,7 @@ import IconPicker from '../../components/admin/IconPicker';
 import WorkspacesPage from './WorkspacesPage';
 import ConfigurationsPage from './ConfigurationsPage';
 import AmenitiesPage from './AmenitiesPage';
+import GalleryPage from './GalleryPage';
 import FaqsPage from './FaqsPage';
 
 const Field = ({ label, children, hint }) => (
@@ -421,6 +422,11 @@ export default function SectionsPage() {
                     {selectedKey === 'amenities' && (
                         <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6">
                             <AmenitiesPage embedded />
+                        </div>
+                    )}
+                    {selectedKey === 'gallery' && (
+                        <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6">
+                            <GalleryPage embedded />
                         </div>
                     )}
                     {selectedKey === 'faq' && (

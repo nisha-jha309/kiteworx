@@ -5,7 +5,7 @@ import { useToast } from '../../components/admin/Toast';
 import MediaPickerModal from '../../components/admin/MediaPickerModal';
 import ConfirmDialog from '../../components/admin/ConfirmDialog';
 
-export default function GalleryPage() {
+export default function GalleryPage({ embedded = false }) {
     const toast = useToast();
     const [tab, setTab] = useState('items');
     const [items, setItems] = useState([]);
@@ -139,11 +139,15 @@ export default function GalleryPage() {
     };
 
     return (
-        <div className="space-y-6">
+        <div className={embedded ? 'space-y-4' : 'space-y-6'}>
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold text-navy">Gallery</h1>
-                    <p className="text-sm text-slate-500">Manage gallery photos and filter categories.</p>
+                    {embedded ? (
+                        <h3 className="text-base font-bold text-navy">Gallery Photos &amp; Categories</h3>
+                    ) : (
+                        <h1 className="text-2xl font-bold text-navy">Gallery</h1>
+                    )}
+                    <p className="text-sm text-slate-500">Manage gallery photos and filter categories shown on the website.</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <div className="flex rounded-lg bg-slate-200/70 p-1 text-xs font-semibold">

@@ -1,18 +1,11 @@
 import { ArrowRight, MapPin } from 'lucide-react';
 import { useSiteContent } from '../../context/SiteContentContext';
-import { getResponsiveImageProps } from '../../utils/mediaUrl';
+import ResponsiveImage from '../common/ResponsiveImage';
 import { FALLBACK_MEDIA } from '../../data/defaultSiteContent';
 
 export default function HeroBanner() {
     const { getSection } = useSiteContent();
     const hero = getSection('hero');
-
-    const imgProps = getResponsiveImageProps(hero.backgroundMedia, FALLBACK_MEDIA.hero, {
-        sizes: '100vw',
-        alt: hero.backgroundAlt || 'Kiteworx modern furnished coworking office space',
-        eager: true,
-        highPriority: true,
-    });
 
     return (
         <section
@@ -20,8 +13,13 @@ export default function HeroBanner() {
             className="relative min-h-[78vh] lg:min-h-[86vh] flex flex-col justify-end overflow-hidden bg-navy-dark text-white"
         >
             {/* Full-bleed hero photography (LCP prioritized) */}
-            <img
-                {...imgProps}
+            <ResponsiveImage
+                media={hero.backgroundMedia}
+                fallbackSrc={FALLBACK_MEDIA.hero}
+                sizes="100vw"
+                alt={hero.backgroundAlt || 'Kiteworx modern furnished coworking office space'}
+                eager
+                highPriority
                 className="absolute inset-0 h-full w-full object-cover object-center scale-[1.01]"
             />
 

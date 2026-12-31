@@ -1,6 +1,9 @@
 import SectionHeading from '../common/SectionHeading';
+import ResponsiveImage from '../common/ResponsiveImage';
 import { useSiteContent } from '../../context/SiteContentContext';
-import { getResponsiveImageProps } from '../../utils/mediaUrl';
+import { workspacesData } from '../../data/workspacesData';
+
+const FALLBACK_BY_SLUG = Object.fromEntries(workspacesData.map((w) => [w.id, w.image]));
 
 export default function WorkspacesGrid() {
     const { content, getSection } = useSiteContent();
@@ -20,22 +23,21 @@ export default function WorkspacesGrid() {
 
                 <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {items.map((ws) => {
-                        const imgProps = getResponsiveImageProps(ws.imageMedia, ws.fallbackImage, {
-                            sizes: ws.isFeaturedWide
-                                ? '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 66vw'
-                                : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw',
-                            alt: ws.imageAlt || ws.title,
-                            eager: false,
-                        });
-                        const hasImage = Boolean(imgProps.src);
+                        const fallbackSrc = ws.fallbackImage || FALLBACK_BY_SLUG[ws.slug] || '';
+                        const hasImage = Boolean(ws.imageMedia?.url || fallbackSrc);
                         return (
                             <div
                                 key={ws.id}
                                 className={`group relative overflow-hidden rounded-2xl bg-navy min-h-[300px] flex items-end ${ws.isFeaturedWide ? 'lg:col-span-2' : ''}`}
                             >
                                 {hasImage && (
-                                    <img
-                                        {...imgProps}
+                                    <ResponsiveImage
+                                        media={ws.imageMedia}
+                                        fallbackSrc={fallbackSrc}
+                                        sizes={ws.isFeaturedWide
+                                            ? '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 66vw'
+                                            : '(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw'}
+                                        alt={ws.imageAlt || ws.title}
                                         className="absolute inset-0 h-full w-full object-cover opacity-80 group-hover:scale-105 transition duration-500"
                                     />
                                 )}

@@ -97,8 +97,18 @@ app.use('/api/admin', adminContentRoutes);
 // Serve built React frontend in non-Vercel production (e.g. VPS full-stack mode)
 if (env.isProd && !env.isVercel) {
     const clientDistPath = path.resolve(__dirname, '../client/dist');
-    app.use(express.static(clientDistPath));
+    app.use(
+        express.static(clientDistPath, {
+            index: false,
+            setHeaders: (res, filePath) => {
+                if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+                    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+                }
+            },
+        })
+    );
     app.get('/{*splat}', (req, res) => {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(path.join(clientDistPath, 'index.html'));
     });
 }
