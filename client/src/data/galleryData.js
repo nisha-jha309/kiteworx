@@ -1,8 +1,8 @@
-import receptionLobbyImg from '../assets/images/reception-lobby.jpg';
-import heroWorkspaceImg from '../assets/images/hero-workspace.jpg';
-import executiveCabinImg from '../assets/images/executive-cabin.jpg';
-import boardroomImg from '../assets/images/boardroom.jpg';
-import cafeteriaLoungeImg from '../assets/images/cafeteria-lounge.jpg';
+import receptionLobbyImg from '../assets/images/reception-lobby.webp';
+import heroWorkspaceImg from '../assets/images/hero-workspace.webp';
+import executiveCabinImg from '../assets/images/executive-cabin.webp';
+import boardroomImg from '../assets/images/boardroom.webp';
+import cafeteriaLoungeImg from '../assets/images/cafeteria-lounge.webp';
 import corporateExteriorImg from '../assets/images/corporate-exterior.jpg';
 
 export const galleryCategories = [

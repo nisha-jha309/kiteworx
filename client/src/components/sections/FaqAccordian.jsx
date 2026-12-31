@@ -1,25 +1,31 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import SectionHeading from '../common/SectionHeading';
-import { faqData } from '../../data/faqData';
+import { useSiteContent } from '../../context/SiteContentContext';
 
 export default function FaqAccordion() {
     const [openIndex, setOpenIndex] = useState(0);
+    const { content, getSection } = useSiteContent();
+    const heading = getSection('faq');
+    const items = content.faqs || [];
+
+    if (items.length === 0) return null;
 
     return (
         <section id="faq" className="py-20 bg-slate-50">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeading
                     center
-                    eyebrow="Frequently Asked Questions"
-                    title="Everything You Need to Know."
+                    eyebrow={heading.eyebrow}
+                    title={heading.title}
+                    subtitle={heading.subtitle || undefined}
                 />
 
                 <div className="mt-10 space-y-3">
-                    {faqData.map((faq, idx) => {
+                    {items.map((faq, idx) => {
                         const isOpen = openIndex === idx;
                         return (
-                            <div key={faq.question} className="rounded-xl bg-white border border-slate-200 overflow-hidden">
+                            <div key={faq.id || faq.question} className="rounded-xl bg-white border border-slate-200 overflow-hidden">
                                 <button
                                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                                     className="w-full flex items-center justify-between p-5 text-left font-semibold text-navy"

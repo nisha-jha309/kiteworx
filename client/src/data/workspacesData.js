@@ -1,8 +1,8 @@
-import heroWorkspaceImg from '../assets/images/hero-workspace.jpg';
+import heroWorkspaceImg from '../assets/images/hero-workspace.webp';
 import aboutOfficeImg from '../assets/images/about-office.jpg';
-import executiveCabinImg from '../assets/images/executive-cabin.jpg';
-import boardroomImg from '../assets/images/boardroom.jpg';
-import cafeteriaLoungeImg from '../assets/images/cafeteria-lounge.jpg';
+import executiveCabinImg from '../assets/images/executive-cabin.webp';
+import boardroomImg from '../assets/images/boardroom.webp';
+import cafeteriaLoungeImg from '../assets/images/cafeteria-lounge.webp';
 
 export const workspacesData = [
     {

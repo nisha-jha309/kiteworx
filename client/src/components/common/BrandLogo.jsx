@@ -1,19 +1,13 @@
-export default function BrandLogo({ dark = false, className = 'h-10' }) {
-    const img = (
+import { resolveMediaUrl } from '../../services/api';
+
+export default function BrandLogo({ className = 'h-10', logoUrl, alt = 'KiteWorx Flexible Business Center' }) {
+    const src = logoUrl ? resolveMediaUrl(logoUrl) : '/kiteworx.png';
+    return (
         <img
-            src="/kiteworx.webp"
-            alt="KiteWorx Flexible Business Center"
+            src={src}
+            alt={alt}
             className={`${className} w-auto object-contain`}
+            decoding="async"
         />
     );
-
-    if (dark) {
-        return (
-            <span className="inline-flex items-center rounded-lg bg-white px-3 py-1.5">
-                {img}
-            </span>
-        );
-    }
-
-    return img;
 }

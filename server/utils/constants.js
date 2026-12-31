@@ -1,0 +1,88 @@
+export const SECTION_KEYS = [
+    'hero',
+    'about',
+    'workspaces',
+    'configurations',
+    'amenities',
+    'location',
+    'who_we_cater_to',
+    'why_choose_us',
+    'gallery',
+    'faq',
+    'contact',
+];
+
+export const UPLOAD_FOLDERS = [
+    'branding',
+    'hero',
+    'about',
+    'workspaces',
+    'gallery',
+    'general',
+];
+
+export const ENQUIRY_STATUSES = ['new', 'contacted', 'tour_scheduled', 'closed'];
+export const CONTENT_STATUSES = ['draft', 'published', 'archived'];
+
+// Stable allowlist of Lucide icon identifiers shared between public iconMap and admin IconPicker.
+// Never accept arbitrary JSX or dynamic code — only these exact string keys.
+export const ALLOWED_ICON_KEYS = [
+    'Armchair',
+    'Zap',
+    'Users',
+    'Presentation',
+    'Coffee',
+    'Bell',
+    'Briefcase',
+    'ArrowUpDown',
+    'Trees',
+    'TrainFront',
+    'LayoutGrid',
+    'KeyRound',
+    'MapPin',
+    'Navigation',
+    'Building',
+    'Building2',
+    'Wifi',
+    'ShieldCheck',
+    'Lock',
+    'Car',
+    'Clock',
+    'Phone',
+    'Mail',
+    'Headphones',
+    'Printer',
+    'Monitor',
+    'Laptop',
+    'Sparkles',
+    'Sun',
+    'Wind',
+    'Thermometer',
+    'Utensils',
+    'CupSoda',
+    'Sofa',
+    'DoorOpen',
+    'BadgeCheck',
+    'CheckCircle',
+    'Star',
+    'Globe',
+    'Camera',
+    'Video',
+    'Calendar',
+    'Award',
+    'HeartHandshake',
+    'Layers',
+    'Compass',
+    'Bus',
+    'Bike',
+    'ParkingCircle',
+    'BatteryCharging',
+    'Plug',
+    'Droplets',
+    'Accessibility',
+    'Package',
+    'FileText',
+];
+
+export const AUTH_COOKIE_NAME = 'kwx_admin_session';
+export const CSRF_COOKIE_NAME = 'kwx_csrf_token';
